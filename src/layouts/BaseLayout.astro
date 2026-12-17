@@ -58,16 +58,16 @@ const schemaItems = Array.isArray(structuredData)
       title="Christian D. Glissov RSS"
       href="/rss.xml"
     />
-    {
-      schemaItems.map((schema) => (
-        <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
-      ))
-    }
+    {schemaItems.map((schema) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body>
     {showBackdrop && <AmbientBackdrop client:idle />}
     <div class="site-shell">
-      <a href="#content" class="skip-link">Skip to content</a>
+      <a href="#content" class="skip-link">
+        Skip to content
+      </a>
       <slot />
     </div>
     <script is:inline>

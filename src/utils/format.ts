@@ -1,5 +1,6 @@
 export function formatDate(input: Date): string {
   return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
     year: 'numeric',
     month: 'short',
     day: 'numeric'

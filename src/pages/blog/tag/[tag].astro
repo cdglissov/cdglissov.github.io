@@ -54,6 +54,7 @@ const { tag, posts, tagSlug } = Astro.props as Props;
   <main id="content" class="pb-16 pt-10 md:pt-14">
     <section class="section-shell">
       <SectionHeading
+        as="h1"
         kicker="Tag"
         title={tag}
         subtitle={`Showing ${posts.length} post${posts.length === 1 ? '' : 's'}.`}
@@ -65,7 +66,9 @@ const { tag, posts, tagSlug } = Astro.props as Props;
         Back to all posts
       </a>
       <div class="space-y-4">
-        {posts.map((post) => <BlogPostCard post={post} showTags={false} />)}
+        {posts.map((post) => (
+          <BlogPostCard post={post} showTags={false} />
+        ))}
       </div>
     </section>
   </main>

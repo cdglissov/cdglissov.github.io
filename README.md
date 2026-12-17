@@ -13,13 +13,15 @@ Modern Astro portfolio and blog with a neutral, professional design, typed hero 
 
 ## Requirements
 
-- Node.js `>=24.14.0`
+- Node.js `26.x`
 - npm
 
 ## Local development
 
+With nvm, run `nvm install` once from the project root and `nvm use` in new shells. Both commands read `.nvmrc`, which also sets the Node.js version for CI and deployment.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

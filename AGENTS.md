@@ -64,7 +64,7 @@ Decision order for interactions:
 Current preferred uses:
 
 - Typed text in hero (`TypedText`).
-- Section-level reveal transitions (`MotionReveal`) when needed.
+- Section-level reveal transitions (IntersectionObserver) when needed.
 - Avoid per-card/per-item motion islands by default.
 
 Motion constraints:
@@ -94,8 +94,8 @@ Motion constraints:
 
 ## Engineering standards
 
-- Stack: Astro + TypeScript + Tailwind CSS, with React islands and Framer Motion used selectively for justified interactions.
-- Runtime: Node.js `>=24.14.0`.
+- Stack: Astro + TypeScript + Tailwind CSS, with React islands used selectively for justified interactions.
+- Runtime: Node.js `26.x`.
 - Lint/format/type/build must pass before shipping.
 
 Required local commands:
@@ -161,4 +161,3 @@ When making changes:
 - Remove any unused or redundant code.
 - Update docs and AGENTS.md when necessary.
 - Simplicity and readability can sometimes be tradeoffs. Find a good balance.
-- Follow best practices (e.g. best practices of Astro, TypeScript, Tailwind CSS).
