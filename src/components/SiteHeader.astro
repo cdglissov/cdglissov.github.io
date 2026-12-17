@@ -12,10 +12,10 @@ const isBlogRoute = Astro.url.pathname === '/blog/' || Astro.url.pathname.starts
 ---
 
 <header id="site-header" class="site-header sticky top-0 z-30 border-b border-transparent">
-  <div
-    class="site-header-inner mx-auto flex h-14 w-[min(1080px,92vw)] items-center justify-between"
-  >
-    <a href="/" class="text-sm font-semibold tracking-wide text-slate-100">{siteConfig.name}</a>
+  <div class="site-header-inner mx-auto flex h-14 w-[min(1080px,92vw)] items-center justify-between">
+    <a href="/" class="text-sm font-semibold tracking-wide text-slate-100">
+      {siteConfig.name}
+    </a>
 
     <button
       id="mobile-nav-toggle"
@@ -30,26 +30,24 @@ const isBlogRoute = Astro.url.pathname === '/blog/' || Astro.url.pathname.starts
 
     <nav aria-label="Primary" class="hidden md:block">
       <ul class="flex items-center gap-4 text-sm text-muted">
-        {
-          links.map((link) => {
-            const isBlogLink = link.href === '/blog/';
-            const isCurrent = isBlogLink && isBlogRoute;
+        {links.map((link) => {
+          const isBlogLink = link.href === '/blog/';
+          const isCurrent = isBlogLink && isBlogRoute;
 
-            return (
-              <li>
-                <a
-                  class="nav-link rounded-md px-2 py-1 transition hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                  href={link.href}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  data-current={isCurrent ? 'true' : undefined}
-                  data-section-link={link.href.startsWith('/#') ? link.href.slice(2) : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })
-        }
+          return (
+            <li>
+              <a
+                class="nav-link rounded-md px-2 py-1 transition hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                href={link.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                data-current={isCurrent ? 'true' : undefined}
+                data-section-link={link.href.startsWith('/#') ? link.href.slice(2) : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
 
@@ -61,26 +59,24 @@ const isBlogRoute = Astro.url.pathname === '/blog/' || Astro.url.pathname.starts
       hidden
     >
       <ul class="grid gap-1 text-sm text-muted">
-        {
-          links.map((link) => {
-            const isBlogLink = link.href === '/blog/';
-            const isCurrent = isBlogLink && isBlogRoute;
+        {links.map((link) => {
+          const isBlogLink = link.href === '/blog/';
+          const isCurrent = isBlogLink && isBlogRoute;
 
-            return (
-              <li>
-                <a
-                  class="nav-link block w-full rounded-md px-3 py-2 transition hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                  href={link.href}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  data-current={isCurrent ? 'true' : undefined}
-                  data-section-link={link.href.startsWith('/#') ? link.href.slice(2) : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })
-        }
+          return (
+            <li>
+              <a
+                class="nav-link block w-full rounded-md px-3 py-2 transition hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                href={link.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                data-current={isCurrent ? 'true' : undefined}
+                data-section-link={link.href.startsWith('/#') ? link.href.slice(2) : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   </div>
@@ -261,9 +257,7 @@ const isBlogRoute = Astro.url.pathname === '/blog/' || Astro.url.pathname.starts
         const offsetTop = header.getBoundingClientRect().bottom + 12;
         const isAtBottom =
           window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-        let activeSectionId = isAtBottom
-          ? trackedLinks[trackedLinks.length - 1].sectionId
-          : trackedLinks[0].sectionId;
+        let activeSectionId = isAtBottom ? trackedLinks[trackedLinks.length - 1].sectionId : null;
 
         if (!isAtBottom) {
           for (let i = trackedLinks.length - 1; i >= 0; i -= 1) {
@@ -319,7 +313,8 @@ const isBlogRoute = Astro.url.pathname === '/blog/' || Astro.url.pathname.starts
         });
 
         document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape') {
+          if (event.key === 'Escape' && !mobilePanel.hidden) {
+            mobileToggle.focus();
             setMobileMenuState(false);
           }
         });
