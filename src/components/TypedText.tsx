@@ -27,9 +27,9 @@ export default function TypedText({
   className = ''
 }: TypedTextProps) {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(() => splitIntoGraphemes(phrases[0] ?? '').length);
   const [deleting, setDeleting] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(true);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,10 +68,9 @@ export default function TypedText({
     return result;
   }, [phrases]);
   const canType = !reduceMotion && phrases.length > 1;
-  const shouldAnimate = canType;
 
   useEffect(() => {
-    if (!shouldAnimate) {
+    if (!canType) {
       return;
     }
 
@@ -95,7 +94,7 @@ export default function TypedText({
     erasingSpeed,
     graphemes.length,
     pauseMs,
-    shouldAnimate,
+    canType,
     phrases.length,
     typingSpeed
   ]);
@@ -115,12 +114,7 @@ export default function TypedText({
       <span className="col-start-1 row-start-1">
         {visibleText}
         {canType && (
-          <span
-            className={`ml-1 inline-block w-[1ch] text-accent ${
-              shouldAnimate ? 'animate-pulse' : 'invisible'
-            }`}
-            aria-hidden="true"
-          >
+          <span className="ml-1 inline-block w-[1ch] animate-pulse text-accent" aria-hidden="true">
             |
           </span>
         )}

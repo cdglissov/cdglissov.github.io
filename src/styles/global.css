@@ -92,6 +92,7 @@ a {
 }
 
 .section-shell {
+  scroll-margin-top: 4.25rem;
   @apply rounded-2xl border border-solid border-border bg-surface/90 p-6 md:p-8;
 }
 

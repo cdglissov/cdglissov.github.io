@@ -25,44 +25,41 @@ const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort((
   <main id="content" class="pb-16 pt-10 md:pt-14">
     <section class="section-shell">
       <SectionHeading
+        as="h1"
         kicker="Blog"
         title="Field Notes & Thoughts"
         subtitle="On just about anything..."
       />
       <div class="mb-4 flex flex-wrap gap-2" data-blog-filters>
-        <button class="tag tag-filter" type="button" data-filter-all aria-pressed="true">All</button
-        >
-        {
-          tags.map((tag) => (
-            <button
-              class="tag tag-filter"
-              type="button"
-              data-tag={slugifyTag(tag)}
-              aria-pressed="false"
-            >
-              {tag}
-            </button>
-          ))
-        }
+        <button class="tag tag-filter" type="button" data-filter-all aria-pressed="true">
+          All
+        </button>
+        {tags.map((tag) => (
+          <button
+            class="tag tag-filter"
+            type="button"
+            data-tag={slugifyTag(tag)}
+            aria-pressed="false"
+          >
+            {tag}
+          </button>
+        ))}
       </div>
       <p
         class="mono mb-6 text-xs uppercase tracking-wide text-muted"
         data-filter-status
         aria-live="polite"
       >
-        Showing all {posts.length} posts.
+        Showing all {posts.length} {posts.length === 1 ? 'post' : 'posts'}.
       </p>
       <div class="space-y-4">
-        {
-          posts.map((post) => (
-            <BlogPostCard
-              post={post}
-              data-post-card
-              data-post-tags={post.data.tags.map((tag) => slugifyTag(tag)).join(',')}
-              data-hidden="false"
-            />
-          ))
-        }
+        {posts.map((post) => (
+          <BlogPostCard
+            post={post}
+            data-post-card
+            data-post-tags={post.data.tags.map((tag) => slugifyTag(tag)).join(',')}
+          />
+        ))}
       </div>
     </section>
   </main>
@@ -88,10 +85,6 @@ const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort((
     border-color: var(--accent);
     background: rgb(142 164 191 / 0.13);
     color: var(--accent);
-  }
-
-  [data-post-card][data-hidden='true'] {
-    display: none;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -130,7 +123,7 @@ const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort((
           selectedTags.size === 0 ||
           Array.from(selectedTags).every((tag) => postTags.includes(tag));
 
-        post.setAttribute('data-hidden', isVisible ? 'false' : 'true');
+        post.hidden = !isVisible;
 
         if (isVisible) {
           visiblePosts += 1;
@@ -148,10 +141,9 @@ const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort((
         return;
       }
 
+      const total = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
       status.textContent =
-        selectedTags.size === 0
-          ? `Showing all ${posts.length} posts.`
-          : `Showing ${visiblePosts} of ${posts.length} posts.`;
+        selectedTags.size === 0 ? `Showing all ${total}.` : `Showing ${visiblePosts} of ${total}.`;
     };
 
     allButton.addEventListener('click', () => {
